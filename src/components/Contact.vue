@@ -43,7 +43,7 @@ const contactLinks = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/vaishnavi-trivedi-ab8b3434a/' },
   { name: 'LeetCode', url: 'https://leetcode.com/u/vixen2006/' },
   { name: 'X', url: 'https://x.com/nav_trivedi' },
-  { name: 'Resume', url: 'https://drive.google.com/file/d/11_x65mEwikzuKUeoAuuKTTTx6zYooNVt/view?usp=drive_link' }
+  { name: 'Resume', url: 'https://drive.google.com/file/d/1hCAr7vJsNvO2MNrxGZbUtn1NAHUqjshX/view?usp=drive_link' }
 ]
 
 function fallbackCopy(text) {
