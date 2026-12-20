@@ -13,10 +13,12 @@
     <main>
       <Hero />
       <About />
-      <Projects />
       <Experience />
-      <Stack />
+      <Publications />
+      <Projects />
       <Recognition />
+      <Activity />
+      <Stack />
       <Contact />
     </main>
   </div>
@@ -29,10 +31,12 @@ import LiquidOrb from './components/LiquidOrb.vue'
 import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
 import About from './components/About.vue'
-import Projects from './components/Projects.vue'
 import Experience from './components/Experience.vue'
-import Stack from './components/Stack.vue'
+import Publications from './components/Publications.vue'
+import Projects from './components/Projects.vue'
 import Recognition from './components/Recognition.vue'
+import Activity from './components/Activity.vue'
+import Stack from './components/Stack.vue'
 import Contact from './components/Contact.vue'
 
 const isPastIntro = ref(false)

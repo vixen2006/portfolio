@@ -7,9 +7,7 @@
       </h1>
     </div>
     <p class="sub rv">Serving fast systems with precision.</p>
-    <div class="open rv">
-      <span><i></i>Open to work</span>
-    </div>
+    <p class="k rv" style="text-align: center; margin-top: 0.8rem; margin-bottom: 0;">Full-Stack Developer · UI Designer · Problem Solver</p>
     <div class="hint k" aria-hidden="true">Scroll</div>
   </section>
 </template>

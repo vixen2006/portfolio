@@ -18,7 +18,7 @@
 }
 
 html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
   background-color: var(--bg);
 }
@@ -87,12 +87,20 @@ main {
 }
 
 section {
-  min-height: 100vh;
-  padding: 16vh 5vw 10vh;
+  padding: 40px 5vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
+}
+
+#hero {
+  min-height: 100vh;
+  padding: 16vh 5vw 10vh;
+}
+
+main > section:last-of-type {
+  padding-bottom: 80px;
 }
 
 .k {
@@ -549,7 +557,16 @@ h2 {
   }
 
   section {
+    padding: 28px 6vw;
+  }
+
+  #hero {
+    min-height: 100vh;
     padding: 14vh 6vw 8vh;
+  }
+
+  main > section:last-of-type {
+    padding-bottom: 56px;
   }
 
   h2 {

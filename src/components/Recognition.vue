@@ -1,17 +1,16 @@
 <template>
-  <section id="recognition" aria-labelledby="recognition-heading">
-    <div class="k rv">05 / Match point</div>
-    <h2 class="rv" id="recognition-heading">Wins along the way.</h2>
+  <section id="wins" aria-labelledby="wins-heading">
+    <div class="k rv">05 / Wins</div>
+    <h2 class="rv" id="wins-heading">Wins along the way.</h2>
     <div id="tr">
       <div
-        v-for="(item, i) in recognitionData"
-        :key="item[0]"
+        v-for="(item, i) in winsData"
+        :key="`${item.rank}-${item.event}`"
         class="tr rv"
       >
-        <div class="k">0{{ i + 1 }}</div>
-        <div>
-          <b>{{ item[0] }}</b>
-          <span>{{ item[1] }}</span>
+        <div class="k">{{ String(i + 1).padStart(2, '0') }}</div>
+        <div class="win-line">
+          <b class="win-rank">{{ item.rank }}</b>, {{ item.event }}
         </div>
       </div>
     </div>
@@ -19,10 +18,26 @@
 </template>
 
 <script setup>
-const recognitionData = [
-  ['Winners, SIH 2026 Internal College Round', 'Selected for National Final Submissions'],
-  ['1st place, DTU Cryptoforge Invictus 2026', 'Championship'],
-  ['3rd place, IIT Roorkee MarketSphere', 'Out of 800+ teams'],
-  ['Top 20 finalist, IIT Roorkee Ideastorm & PRODUCATHON', 'Out of 800+ teams']
+const winsData = [
+  { rank: '1st Place', event: 'DTU Cryptoforge Invictus 2026' },
+  { rank: '3rd Place', event: 'IIT Roorkee MarketSphere (800+ teams)' },
+  { rank: 'Finalist', event: 'HackCBS 8.0' },
+  { rank: 'Finalist', event: 'HackCBS 9.0' },
+  { rank: 'Top 20', event: 'IIT Roorkee Ideastorm (800+ teams)' },
+  { rank: 'Top 20', event: 'PRODUCATHON (800+ teams)' }
 ]
 </script>
+
+<style scoped>
+.win-line {
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.win-rank {
+  font-weight: 600;
+  color: var(--ink);
+}
+</style>

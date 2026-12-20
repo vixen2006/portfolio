@@ -1,6 +1,6 @@
 <template>
   <section id="work" aria-labelledby="work-heading">
-    <div class="k rv">02 / The baseline</div>
+    <div class="k rv">04 / Projects</div>
     <h2 class="rv" id="work-heading">Things I’ve built.</h2>
     <div id="pw">
       <div
@@ -46,7 +46,7 @@ const projects = [
   },
   {
     title: 'AgniDrishti',
-    subtitle: 'Thermal Intelligence, SIH 2026 / NTRO',
+    subtitle: 'Thermal Intelligence',
     description: 'Satellite thermal intelligence platform classifying 5.9M+ VIIRS observations into 3,074 sources with 99.6% accuracy. Async FastAPI backend, NASA FIRMS pipeline and an AI-assisted Flutter field client with real-time alert triage.',
     tags: ['FastAPI', 'Flutter', 'Python', 'NASA FIRMS', 'GIS / OSM'],
     links: [
@@ -57,7 +57,7 @@ const projects = [
   },
   {
     title: 'CVIA Workbench',
-    subtitle: 'CV Integrity Assurance, SIH 2026 / MoD',
+    subtitle: 'CV Integrity Assurance, MoD',
     description: 'Air-gapped CV integrity framework for Indian Army / MoD to audit datasets, inspect ONNX/TorchScript models and verify Ed25519 provenance. Designed the UI/UX and built the async backend.',
     tags: ['FastAPI', 'Python', 'Ed25519', 'Computer Vision', 'UI/UX'],
     links: [

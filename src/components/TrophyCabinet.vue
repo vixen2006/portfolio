@@ -33,10 +33,6 @@
 <script setup>
 const trophies = [
   {
-    title: 'Winners — SIH 2026 Internal College Round',
-    subtitle: 'Selected for National Final Submissions'
-  },
-  {
     title: '1st place — DTU Cryptoforge Invictus 2026',
     subtitle: 'Championship'
   },

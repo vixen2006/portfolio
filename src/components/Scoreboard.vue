@@ -11,7 +11,7 @@
     <div class="scoreboard-cell">
       <span class="cell-value font-editorial">1<span class="cell-sup">st</span></span>
       <span class="cell-label">Rank</span>
-      <span class="cell-sub">SIH & Cryptoforge</span>
+      <span class="cell-sub">DTU CryptoForge</span>
     </div>
     <div class="scoreboard-cell timer-cell">
       <span class="cell-value font-technical timer-value" aria-live="polite" aria-label="Time on court">{{ formattedTime }}</span>

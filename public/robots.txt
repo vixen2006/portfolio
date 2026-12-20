@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vixxenn.vercel.app/sitemap.xml

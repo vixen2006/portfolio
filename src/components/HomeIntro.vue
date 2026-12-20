@@ -17,7 +17,6 @@
 
     <!-- Badge at bottom of intro -->
     <div id="intro" ref="introRef" :style="{ opacity: introBadgeOpacity }">
-      <span class="dot">OPEN TO WORK</span>
       <small>SCROLL</small>
     </div>
 
@@ -76,7 +75,7 @@ onMounted(() => {
     BR
   ]
   const HUE = [18, 340, 300, 150, 190, 60]
-  const WORDS = ["About", "Projects", "Experience", "Skills", "Wins"]
+  const WORDS = ["About", "Experience", "Publications", "Projects", "Wins"]
 
   let W = window.innerWidth
   let H = window.innerHeight
@@ -563,25 +562,6 @@ body.go .b, .bar.b.go {
   margin: 0;
   font-size: clamp(17px, 1.7vw, 24px);
   font-weight: 500;
-}
-
-#intro .dot {
-  border: 1px solid var(--line, rgba(84, 58, 52, 0.28));
-  border-radius: 99px;
-  padding: 9px 16px;
-  font: 500 12px "JetBrains Mono", monospace;
-  letter-spacing: 0.14em;
-  color: var(--ink, #2b211f);
-}
-
-#intro .dot:before {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #35b36b;
-  margin-right: 10px;
 }
 
 #intro small {

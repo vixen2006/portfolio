@@ -1,36 +1,16 @@
 <template>
   <nav aria-label="Primary navigation">
     <a href="#hero" class="nav-brand"><b>VIXXEN</b></a>
-
-    <div class="nav-right">
-      <!-- Minimalist Connect Dropdown -->
-      <div class="nav-dropdown" ref="dropdownRef">
-        <button
-          class="dropdown-trigger"
-          @click="isOpen = !isOpen"
-          :aria-expanded="isOpen"
-          aria-haspopup="true"
-        >
-          <span>Connect</span>
-        </button>
-
-        <transition name="drop">
-          <div v-if="isOpen" class="dropdown-menu" role="menu">
-            <a
-              v-for="link in socialLinks"
-              :key="link.name"
-              :href="link.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="dropdown-item"
-              role="menuitem"
-              @click="isOpen = false"
-            >
-              {{ link.name }}
-            </a>
-          </div>
-        </transition>
-      </div>
+    <div class="nav-links">
+      <a
+        v-for="item in navItems"
+        :key="item.id"
+        :href="`#${item.id}`"
+        class="nav-link"
+        :class="{ active: activeSection === item.id }"
+      >
+        {{ item.label }}
+      </a>
     </div>
   </nav>
 </template>
@@ -38,30 +18,48 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-const isOpen = ref(false)
-const dropdownRef = ref(null)
-
-const socialLinks = [
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/vaishnavi-trivedi-ab8b3434a/' },
-  { name: 'X', url: 'https://x.com/nav_trivedi' },
-  { name: 'LeetCode', url: 'https://leetcode.com/u/vixen2006/' },
-  { name: 'GitHub', url: 'https://github.com/vixen2006' },
-  { name: 'Codeforces', url: 'https://codeforces.com/profile/VIXXENN' },
-  { name: 'Email', url: 'mailto:vixen2006triv@gmail.com' }
+const navItems = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'work', label: 'Projects' },
+  { id: 'wins', label: 'Wins' },
+  { id: 'activity', label: 'Activity' },
+  { id: 'stack', label: 'Tools' },
+  { id: 'contact', label: 'Contact' }
 ]
 
-function handleOutsideClick(e) {
-  if (dropdownRef.value && !dropdownRef.value.contains(e.target)) {
-    isOpen.value = false
-  }
-}
+const activeSection = ref('')
+let observer = null
 
 onMounted(() => {
-  window.addEventListener('click', handleOutsideClick)
+  const sections = navItems
+    .map(item => document.getElementById(item.id))
+    .filter(Boolean)
+
+  if (!sections.length) return
+
+  observer = new IntersectionObserver(
+    entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+      if (visible.length) {
+        activeSection.value = visible[0].target.id
+      }
+    },
+    {
+      rootMargin: '-30% 0px -55% 0px',
+      threshold: [0, 0.25, 0.5]
+    }
+  )
+
+  sections.forEach(section => observer.observe(section))
 })
 
 onUnmounted(() => {
-  window.removeEventListener('click', handleOutsideClick)
+  if (observer) observer.disconnect()
 })
 </script>
 
@@ -69,90 +67,32 @@ onUnmounted(() => {
 .nav-brand {
   color: inherit;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
-.nav-right {
+.nav-links {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-.nav-dropdown {
-  position: relative;
-}
-
-.dropdown-trigger {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 0.35rem 0.85rem;
-  font: 400 0.7rem 'JetBrains Mono', monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.dropdown-trigger:hover,
-.dropdown-trigger[aria-expanded="true"] {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.dropdown-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  min-width: 170px;
-  background: rgba(10, 12, 18, 0.94);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0.4rem 0;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-}
-
-.dropdown-item {
-  padding: 0.65rem 1.1rem;
-  font: 400 0.7rem 'JetBrains Mono', monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #c4c2bc;
+.nav-link {
+  color: var(--mute);
   text-decoration: none;
-  transition: background 0.2s, color 0.2s, padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: color 0.2s ease;
   white-space: nowrap;
 }
 
-.dropdown-item:last-child {
-  border-bottom: none;
+.nav-link:hover,
+.nav-link.active {
+  color: var(--ink);
 }
 
-.dropdown-item:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  padding-left: 1.35rem;
-}
-
-/* Dropdown Animation */
-.drop-enter-active,
-.drop-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.drop-enter-from,
-.drop-leave-to {
-  opacity: 0;
-  transform: translateY(-6px) scale(0.97);
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
 }
 </style>

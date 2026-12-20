@@ -1,6 +1,6 @@
 <template>
   <section id="experience" aria-labelledby="experience-heading">
-    <div class="k rv">03 / The match</div>
+    <div class="k rv">02 / Experience</div>
     <h2 class="rv" id="experience-heading">Where I’ve worked.</h2>
     
     <!-- DRDO -->
@@ -48,7 +48,7 @@
       <div class="d">APR 2026 – JUN 2026</div>
       <div>
         <h3>Acolyte Living</h3>
-        <p class="role">Frontend / Software Engineering Intern</p>
+        <p class="role">Software Engineering Intern</p>
         <p class="desc">
           Architected and engineered the interactive 3D Student Housing Explorer (Next.js 16 App Router, React 19, MapLibre GL JS), enabling global-to-local exploration from an interactive 2D world view down to 3D extruded building models across university markets with concurrent data pipelines.
         </p>

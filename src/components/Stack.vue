@@ -1,6 +1,6 @@
 <template>
   <section id="stack" aria-labelledby="stack-heading">
-    <div class="k rv">04 / The roster</div>
+    <div class="k rv">07 / Tools</div>
     <h2 class="rv" id="stack-heading">Tools I reach for.</h2>
     <div id="sk">
       <div
