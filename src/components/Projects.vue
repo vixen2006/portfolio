@@ -41,7 +41,8 @@ const projects = [
     description: 'Autonomous recursive intelligence system for YouTube creators. Distributes strategic thinking across three cooperating agents (Creator Memory Brain, Research Monitor, Strategist) with Bayesian confidence learning, 3-tier LLM failover (NIM → Gemini → Fallback), anti-hallucination reality checks, and an omnipresent AI strategy consultant co-pilot.',
     tags: ['Python 3.11+', 'React 19', 'Multi-Agent', 'NVIDIA NIM', 'Gemini', 'Bayesian ML'],
     links: [
-      { name: 'GitHub', url: 'https://github.com/vixen2006/COMPASS' }
+      { name: 'GitHub', url: 'https://github.com/vixen2006/COMPASS' },
+      { name: 'Live', url: 'https://compass-pi-taupe.vercel.app/' }
     ]
   },
   {
