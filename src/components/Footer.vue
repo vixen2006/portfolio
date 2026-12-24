@@ -24,8 +24,7 @@
 <script setup>
 const links = [
   { label: 'GitHub', url: 'https://github.com/vixen2006' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/vaishnavi-trivedi-ab8b3434a/' },
-  { label: 'X', url: 'https://x.com/nav_trivedi' }
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/vaishnavi-trivedi-ab8b3434a/' }
 ]
 </script>
 
